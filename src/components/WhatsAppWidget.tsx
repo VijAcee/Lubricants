@@ -25,9 +25,9 @@ export function WhatsAppWidget() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-40">
+    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40">
       {open && (
-        <div className="mb-3 w-80 sm:w-96 rounded-2xl border border-[#E5E7EB] bg-white shadow-2xl overflow-hidden">
+        <div className="mb-3 w-[calc(100vw-2rem)] max-w-80 sm:w-96 sm:max-w-none rounded-2xl border border-[#E5E7EB] bg-white shadow-2xl overflow-hidden">
           <div className="flex items-center justify-between bg-[#8B0000] px-4 py-3 text-white">
             <div className="flex items-center gap-2.5">
               <MessageCircle className="h-5 w-5" />

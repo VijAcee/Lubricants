@@ -32,10 +32,10 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#C8102E]/25 bg-white/90 backdrop-blur-[12px] shadow-sm">
       {/* Top Deep Maroon announcement bar */}
-      <div className="bg-[#8B0000] px-4 py-1.5 text-xs text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded bg-[#D97706] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-xs">
+      <div className="bg-[#8B0000] px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs text-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded bg-[#D97706] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-xs">
               <Award className="h-3 w-3" />
               Authorised Dealer
             </span>
@@ -60,17 +60,17 @@ export function Navbar() {
       </div>
 
       {/* Main glassmorphic header */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-3">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-3 px-3 py-2.5 sm:px-6 sm:py-3">
+        <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3 lg:flex-initial">
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="inline-flex lg:hidden items-center justify-center rounded-lg border border-[#E5E7EB] bg-[#F8F9FA] p-2 text-[#1A1A1A] hover:border-[#C8102E] hover:text-[#C8102E] cursor-pointer"
+            className="inline-flex shrink-0 lg:hidden items-center justify-center rounded-lg border border-[#E5E7EB] bg-[#F8F9FA] p-2 text-[#1A1A1A] hover:border-[#C8102E] hover:text-[#C8102E] cursor-pointer"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
-          <Link href="/" className="shrink-0">
+          <Link href="/" className="min-w-0 shrink">
             <KaushalLogo />
           </Link>
         </div>
@@ -97,7 +97,7 @@ export function Navbar() {
         </form>
 
         {/* Direct Dealer Call & Quote CTA */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <a
             href="tel:+919374008322"
             className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-2 text-xs sm:text-sm font-semibold text-[#1A1A1A] hover:border-[#C8102E] hover:text-[#C8102E] transition-colors"
@@ -108,7 +108,7 @@ export function Navbar() {
 
           <Link
             href="/contact"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#C8102E] px-4 py-2 text-xs sm:text-sm font-extrabold text-white shadow-sm shadow-[#C8102E]/25 hover:bg-[#8B0000] transition-colors"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#C8102E] px-2.5 py-2 sm:px-4 text-[11px] sm:text-sm font-extrabold text-white shadow-sm shadow-[#C8102E]/25 hover:bg-[#8B0000] transition-colors"
           >
             Get Quote
           </Link>

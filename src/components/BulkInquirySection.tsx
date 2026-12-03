@@ -64,9 +64,9 @@ export function BulkInquirySection() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 rounded-3xl border border-[#E5E7EB] bg-[#F8F9FA] p-6 sm:p-8 shadow-sm">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 rounded-2xl sm:rounded-3xl border border-[#E5E7EB] bg-[#F8F9FA] p-4 sm:p-8 shadow-sm">
         {/* Column 1: Exact Authorised Dealer Business Card Details */}
-        <div className="lg:col-span-5 flex flex-col justify-between space-y-6 rounded-2xl border border-[#E5E7EB] bg-white p-6">
+        <div className="lg:col-span-5 flex flex-col justify-between space-y-6 rounded-2xl border border-[#E5E7EB] bg-white p-4 sm:p-6 min-w-0">
           <div className="space-y-5">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D97706]/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#D97706]">

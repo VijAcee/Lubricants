@@ -136,9 +136,9 @@ export default function AboutPage() {
 
       {/* Brand Strip */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="rounded-3xl border border-[#E5E7EB] bg-[#F8F9FA] p-6 sm:p-8 space-y-5">
+        <div className="rounded-3xl border border-[#E5E7EB] bg-[#F8F9FA] p-4 sm:p-8 space-y-5">
           <h2 className="text-xl font-extrabold text-[#1A1A1A]">Trusted Brands We Supply</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
             {BRAND_PORTFOLIO.map((brand) => (
               <Link key={brand.slug} href={`/shop?brand=${brand.slug}`}>
                 <BrandLogoBadge

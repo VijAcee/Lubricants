@@ -28,7 +28,7 @@ export default function HomePage() {
   const newArrivals = getProducts({ newArrival: true, limit: 4 });
 
   return (
-    <div className="space-y-20 pb-20 bg-white text-[#1A1A1A]">
+    <div className="space-y-12 sm:space-y-20 pb-14 sm:pb-20 bg-white text-[#1A1A1A]">
       {/* 1. Scroll-Synchronized 3D Oil Pouring, Fluid Flow & Engine Lubrication Experience */}
       <ScrollOilHeroExperience featuredProducts={bestSellers} />
 

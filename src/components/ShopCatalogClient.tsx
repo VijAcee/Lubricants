@@ -232,8 +232,8 @@ function ShopCatalogInner({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative flex-1 sm:w-64">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
+          <div className="relative w-full sm:w-64">
             <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#4B5563]" />
             <input
               type="search"
@@ -247,7 +247,7 @@ function ShopCatalogInner({
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            className="rounded-lg border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-2 text-sm text-[#1A1A1A] focus:border-[#C8102E] focus:outline-none"
+            className="flex-1 min-w-0 sm:flex-initial rounded-lg border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-2 text-sm text-[#1A1A1A] focus:border-[#C8102E] focus:outline-none"
           >
             <option value="newest">Sort: Featured / Latest</option>
             <option value="best_selling">Sort: Best Selling</option>

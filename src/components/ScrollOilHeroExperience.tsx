@@ -134,19 +134,23 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
       return;
     }
 
-    const width = host.clientWidth || window.innerWidth;
-    const height = host.clientHeight || window.innerHeight;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-    renderer.setSize(width, height);
+    const initialWidth = host.clientWidth || window.innerWidth;
+    const initialHeight = host.clientHeight || window.innerHeight;
+    const isMobileInitial = initialWidth < 768;
+    const initialAspect = initialWidth / Math.max(initialHeight, 1);
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileInitial ? 1.35 : 1.75));
+    renderer.setSize(initialWidth, initialHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    // Scales internal refraction buffer cleanly for 60 FPS on integrated GPUs
-    renderer.transmissionResolutionScale = 0.65;
+    // Scales internal refraction buffer cleanly for 60 FPS on mobile & integrated GPUs
+    renderer.transmissionResolutionScale = isMobileInitial ? 0.45 : 0.65;
 
     host.innerHTML = "";
     host.appendChild(renderer.domElement);
+    renderer.domElement.style.touchAction = "pan-y";
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x060709);
@@ -155,13 +159,22 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
     const envTexture = createOilStudioEnvironment(renderer);
     scene.environment = envTexture;
 
-    const camera = new THREE.PerspectiveCamera(38, width / height, 0.05, 40);
+    const getResponsiveFov = (aspect: number) =>
+      aspect < 1 ? THREE.MathUtils.clamp(38 / Math.pow(aspect, 0.56), 42, 62) : 38;
+
+    const camera = new THREE.PerspectiveCamera(
+      getResponsiveFov(initialAspect),
+      initialAspect,
+      0.05,
+      40,
+    );
 
     // Cool white key light so brushed steel deck reads metallic while golden oil stands out
     const keyLight = new THREE.DirectionalLight(0xf8fafc, 2.6);
     keyLight.position.set(1.6, 7.8, 4.4);
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(1024, 1024);
+    const shadowRes = isMobileInitial ? 512 : 1024;
+    keyLight.shadow.mapSize.set(shadowRes, shadowRes);
     keyLight.shadow.camera.near = 1;
     keyLight.shadow.camera.far = 16;
     keyLight.shadow.camera.left = -4;
@@ -241,9 +254,16 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
       return 4;
     };
 
+    const viewportState = {
+      aspect: initialAspect,
+      isVisible: true,
+    };
+
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
     const st = ScrollTrigger.create({
       trigger: wrapper,
-      start: "top 136px",
+      start: () => (window.innerWidth >= 1024 ? "top 134px" : "top 100px"),
       end: "bottom bottom",
       scrub: 0.35,
       onUpdate: (self) => {
@@ -266,8 +286,14 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
       if (!host || !renderer) return;
       const w = host.clientWidth || window.innerWidth;
       const h = host.clientHeight || window.innerHeight;
-      camera.aspect = w / h;
+      const aspect = w / Math.max(h, 1);
+      const isMob = w < 768;
+      viewportState.aspect = aspect;
+      camera.aspect = aspect;
+      camera.fov = getResponsiveFov(aspect);
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMob ? 1.35 : 1.75));
+      renderer.transmissionResolutionScale = isMob ? 0.45 : 0.65;
       renderer.setSize(w, h);
       ScrollTrigger.refresh();
     };
@@ -277,14 +303,26 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
     const startTime = performance.now();
 
     const animate = (now: number) => {
+      if (!viewportState.isVisible || !renderer) {
+        rafId = 0;
+        return;
+      }
       rafId = requestAnimationFrame(animate);
-      if (!renderer) return;
 
       const elapsed = (now - startTime) * 0.001;
       const p = THREE.MathUtils.clamp(scrollStateRef.current.progress, 0, 1);
 
       camPosCurve.getPointAt(p, camPos);
       camTargetCurve.getPointAt(p, camTarget);
+
+      // On portrait mobile screens, center framing horizontally and pull back slightly so nozzle/splash/engine never crop
+      const portraitBlend = THREE.MathUtils.clamp((0.9 - viewportState.aspect) / 0.38, 0, 1);
+      if (portraitBlend > 0) {
+        camTarget.x = THREE.MathUtils.lerp(camTarget.x, 0.08, portraitBlend * 0.85);
+        camPos.x = THREE.MathUtils.lerp(camPos.x, 0.35, portraitBlend * 0.55);
+        camPos.z += portraitBlend * 0.65;
+        camPos.y -= portraitBlend * 0.08;
+      }
 
       // Subtle optical handheld breathing that fades cleanly under fast scroll
       const breathe = 0.01 * Math.sin(elapsed * 0.9);
@@ -297,10 +335,24 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
       renderer.render(scene, camera);
     };
 
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        viewportState.isVisible = entry.isIntersecting;
+        if (entry.isIntersecting && rafId === 0) {
+          rafId = requestAnimationFrame(animate);
+        }
+      },
+      { rootMargin: "200px 0px" },
+    );
+    observer.observe(wrapper);
+
     rafId = requestAnimationFrame(animate);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("resize", handleResize);
       st.kill();
       fluidSystem.dispose();
@@ -323,7 +375,8 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
     if (!wrapper) return;
     const rect = wrapper.getBoundingClientRect();
     const wrapperTop = window.scrollY + rect.top;
-    const startY = Math.max(0, wrapperTop - 136);
+    const headerOffset = window.innerWidth >= 1024 ? 134 : 100;
+    const startY = Math.max(0, wrapperTop - headerOffset);
     const endY = Math.max(startY, wrapperTop + wrapper.offsetHeight - window.innerHeight);
     window.scrollTo({
       top: startY + (endY - startY) * progressTarget,
@@ -378,60 +431,67 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
     <section
       ref={wrapperRef}
       aria-label="Interactive 3D Engine Oil Pouring and Lubrication Experience"
-      className="relative w-full h-[400vh] bg-[#060709] border-b border-zinc-800/80"
+      className="relative w-full h-[360vh] sm:h-[400vh] bg-[#060709] border-b border-zinc-800/80"
     >
-      <div className="sticky top-[96px] lg:top-[134px] h-[calc(100vh-96px)] lg:h-[calc(100vh-134px)] min-h-[540px] w-full overflow-hidden">
+      <div
+        style={{ touchAction: "pan-y" }}
+        className="sticky top-[100px] sm:top-[112px] lg:top-[134px] h-[calc(100dvh-100px)] sm:h-[calc(100dvh-112px)] lg:h-[calc(100vh-134px)] min-h-[460px] sm:min-h-[540px] w-full overflow-hidden"
+      >
         {/* Live 3D WebGL Canvas */}
-        <div ref={canvasHostRef} className="absolute inset-0 h-full w-full" />
+        <div
+          ref={canvasHostRef}
+          style={{ touchAction: "pan-y" }}
+          className="absolute inset-0 h-full w-full"
+        />
 
         {/* Subtle editorial left & vertical dark contrast vignettes */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#060709]/90 via-[#060709]/45 to-transparent" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060709]/92 via-transparent to-[#060709]/40" />
 
         {/* Foreground Synchronized Editorial Story & CTA Overlay */}
-        <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-between px-4 py-6 sm:px-6 sm:py-8 pointer-events-none">
-          <div className="mt-3 sm:mt-6 mb-auto max-w-xl space-y-4 sm:space-y-5 pointer-events-auto">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#C8102E]/80 bg-[#0B0D12]/85 px-3.5 py-1.5 backdrop-blur-md">
+        <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-between px-3.5 py-3.5 sm:px-6 sm:py-8 pointer-events-none">
+          <div className="mt-1 sm:mt-6 mb-auto max-w-xl space-y-2.5 sm:space-y-5 pointer-events-auto">
+            <div className="inline-flex items-center gap-2 sm:gap-2.5 rounded-full border border-[#C8102E]/80 bg-[#0B0D12]/85 px-3 py-1 sm:px-3.5 sm:py-1.5 backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-[#C8102E] animate-pulse" />
-              <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.22em] text-white">
+              <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.18em] sm:tracking-[0.22em] text-white">
                 {currentStage.tag}
               </span>
             </div>
 
             {activeStage === 0 ? (
-              <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.06] drop-shadow">
+              <h1 className="text-2xl min-[380px]:text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.08] drop-shadow">
                 {currentStage.title}
               </h1>
             ) : (
-              <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-[1.08] drop-shadow">
+              <h2 className="text-xl min-[380px]:text-2xl font-extrabold tracking-tight text-white sm:text-5xl leading-[1.1] drop-shadow">
                 {currentStage.title}
               </h2>
             )}
 
-            <p className="text-base sm:text-xl font-medium text-zinc-200 leading-relaxed drop-shadow-sm">
+            <p className="text-xs min-[380px]:text-sm sm:text-xl font-medium text-zinc-200 leading-relaxed drop-shadow-sm">
               {currentStage.subtitle}
             </p>
 
-            <div className="inline-flex items-center gap-2 rounded-lg border border-[#C8102E]/60 bg-[#0D1017]/85 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-sm">
-              {activeStage === 0 && <Droplets className="h-4 w-4 text-[#C8102E]" />}
-              {activeStage === 1 && <Sparkles className="h-4 w-4 text-[#C8102E]" />}
-              {activeStage === 2 && <Layers className="h-4 w-4 text-[#C8102E]" />}
-              {activeStage === 3 && <Gauge className="h-4 w-4 text-[#C8102E]" />}
-              {activeStage === 4 && <ShieldCheck className="h-4 w-4 text-[#C8102E]" />}
-              <span>{currentStage.metric}</span>
+            <div className="inline-flex max-w-full items-center gap-2 rounded-lg border border-[#C8102E]/60 bg-[#0D1017]/85 px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-white backdrop-blur-sm">
+              {activeStage === 0 && <Droplets className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#C8102E]" />}
+              {activeStage === 1 && <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#C8102E]" />}
+              {activeStage === 2 && <Layers className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#C8102E]" />}
+              {activeStage === 3 && <Gauge className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#C8102E]" />}
+              {activeStage === 4 && <ShieldCheck className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#C8102E]" />}
+              <span className="leading-snug">{currentStage.metric}</span>
             </div>
 
             {/* Stage 5 compact integrated Product Showcase cards on final beat */}
             {showcaseVisible && featuredProducts.length > 0 && (
-              <div className="grid grid-cols-2 gap-2.5 pt-1 max-w-lg">
+              <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2 sm:gap-2.5 pt-0.5 sm:pt-1 max-w-lg">
                 {featuredProducts.slice(0, 2).map((prod) => (
                   <Link
                     key={prod.id}
                     href={`/products/${prod.slug}`}
-                    className="group flex items-center gap-3 rounded-xl border border-zinc-700/80 bg-[#10131A]/90 p-2.5 backdrop-blur-md hover:border-[#FF6B1A]/80 transition-colors"
+                    className="group flex items-center gap-2.5 sm:gap-3 rounded-xl border border-zinc-700/80 bg-[#10131A]/90 p-2 sm:p-2.5 backdrop-blur-md hover:border-[#FF6B1A]/80 transition-colors"
                   >
                     {prod.images[0] ? (
-                      <div className="h-12 w-12 shrink-0 rounded-lg bg-white p-1 flex items-center justify-center overflow-hidden">
+                      <div className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 rounded-lg bg-white p-1 flex items-center justify-center overflow-hidden">
                         <img
                           src={prod.images[0]}
                           alt={prod.name}
@@ -446,7 +506,7 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
                       <p className="truncate text-xs font-bold text-white group-hover:text-[#FF6B1A] transition-colors">
                         {prod.name}
                       </p>
-                      <p className="text-[11px] font-semibold text-zinc-400">
+                      <p className="text-[10px] sm:text-[11px] font-semibold text-zinc-400">
                         {prod.viscosityGrade || prod.packSize}
                       </p>
                     </div>
@@ -455,17 +515,17 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
               </div>
             )}
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 pt-0.5 sm:pt-1">
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#C8102E] px-6 py-3.5 text-sm sm:text-base font-extrabold uppercase tracking-wider text-white shadow-lg shadow-[#C8102E]/25 hover:bg-[#8B0000] transition-all"
+                className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-[#C8102E] px-4 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-base font-extrabold uppercase tracking-wider text-white shadow-lg shadow-[#C8102E]/25 hover:bg-[#8B0000] transition-all"
               >
                 SHOP NOW
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
               </Link>
               <Link
                 href="/categories"
-                className="inline-flex items-center gap-2 rounded-xl border border-zinc-600/80 bg-[#13151B]/85 px-6 py-3.5 text-sm sm:text-base font-bold uppercase tracking-wider text-white backdrop-blur-sm hover:border-[#C8102E] hover:bg-[#C8102E] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-zinc-600/80 bg-[#13151B]/85 px-4 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-base font-bold uppercase tracking-wider text-white backdrop-blur-sm hover:border-[#C8102E] hover:bg-[#C8102E] hover:text-white transition-colors"
               >
                 EXPLORE PRODUCTS
               </Link>
@@ -473,8 +533,8 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
           </div>
 
           {/* Bottom Interactive Scroll Progress Bar & Chapter Navigation */}
-          <div className="pointer-events-auto flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-zinc-800/80 pt-3.5 pr-4 sm:pr-48">
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <div className="pointer-events-auto flex flex-col gap-2 sm:gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-zinc-800/80 pt-2.5 sm:pt-3.5 pr-0 sm:pr-48">
+            <div className="flex flex-wrap items-center gap-1 sm:gap-2">
               {STAGES.map((st, idx) => {
                 const isActive = idx === activeStage;
                 return (
@@ -482,7 +542,7 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
                     key={st.id}
                     type="button"
                     onClick={() => jumpToStage(st.progressTarget)}
-                    className={`rounded-lg px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                    className={`rounded-lg px-2 py-1 sm:px-2.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
                       isActive
                         ? "bg-[#C8102E] text-white shadow-md shadow-[#C8102E]/25"
                         : "border border-zinc-800 bg-[#0D1017]/80 text-zinc-400 hover:border-[#C8102E]/70 hover:text-white"
@@ -494,8 +554,8 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
               })}
             </div>
 
-            <div className="flex items-center gap-3">
-              <div className="h-1.5 w-32 sm:w-44 overflow-hidden rounded-full bg-zinc-800/90">
+            <div className="flex items-center justify-between sm:justify-start gap-3">
+              <div className="h-1.5 flex-1 sm:flex-none sm:w-44 overflow-hidden rounded-full bg-zinc-800/90">
                 <div
                   ref={progressBarRef}
                   style={{ width: "2%" }}
