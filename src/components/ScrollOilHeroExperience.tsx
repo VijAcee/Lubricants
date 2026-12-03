@@ -243,7 +243,7 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
 
     const st = ScrollTrigger.create({
       trigger: wrapper,
-      start: "top 120px",
+      start: "top 136px",
       end: "bottom bottom",
       scrub: 0.35,
       onUpdate: (self) => {
@@ -323,7 +323,7 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
     if (!wrapper) return;
     const rect = wrapper.getBoundingClientRect();
     const wrapperTop = window.scrollY + rect.top;
-    const startY = Math.max(0, wrapperTop - 116);
+    const startY = Math.max(0, wrapperTop - 136);
     const endY = Math.max(startY, wrapperTop + wrapper.offsetHeight - window.innerHeight);
     window.scrollTo({
       top: startY + (endY - startY) * progressTarget,
@@ -345,8 +345,8 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#060709]/92 via-[#060709]/68 to-transparent" />
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 space-y-6">
-          <p className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.28em] text-[#FF6B1A]">
-            <Droplets className="h-4 w-4" />
+          <p className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.28em] text-white">
+            <Droplets className="h-4 w-4 text-[#C8102E]" />
             KAUSHAL LUBRICANTS
           </p>
           <h1 className="max-w-2xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
@@ -358,13 +358,13 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <Link
               href="/shop"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#FF6B1A] px-7 py-3.5 text-sm font-extrabold uppercase tracking-wider text-black"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#C8102E] px-7 py-3.5 text-sm font-extrabold uppercase tracking-wider text-white hover:bg-[#8B0000] transition-colors"
             >
               SHOP NOW <ArrowRight className="h-5 w-5" />
             </Link>
             <Link
               href="/categories"
-              className="inline-flex items-center gap-2 rounded-xl border border-zinc-600 bg-[#13151B]/85 px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-white"
+              className="inline-flex items-center gap-2 rounded-xl border border-zinc-600 bg-[#13151B]/85 px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-white hover:border-[#C8102E] hover:bg-[#C8102E] transition-colors"
             >
               EXPLORE PRODUCTS
             </Link>
@@ -380,7 +380,7 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
       aria-label="Interactive 3D Engine Oil Pouring and Lubrication Experience"
       className="relative w-full h-[400vh] bg-[#060709] border-b border-zinc-800/80"
     >
-      <div className="sticky top-[104px] sm:top-[116px] h-[calc(100vh-104px)] sm:h-[calc(100vh-116px)] min-h-[540px] w-full overflow-hidden">
+      <div className="sticky top-[96px] lg:top-[134px] h-[calc(100vh-96px)] lg:h-[calc(100vh-134px)] min-h-[540px] w-full overflow-hidden">
         {/* Live 3D WebGL Canvas */}
         <div ref={canvasHostRef} className="absolute inset-0 h-full w-full" />
 
@@ -391,9 +391,9 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
         {/* Foreground Synchronized Editorial Story & CTA Overlay */}
         <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-between px-4 py-6 sm:px-6 sm:py-8 pointer-events-none">
           <div className="mt-3 sm:mt-6 mb-auto max-w-xl space-y-4 sm:space-y-5 pointer-events-auto">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#FF6B1A]/35 bg-[#0B0D12]/80 px-3.5 py-1.5 backdrop-blur-md">
-              <span className="h-2 w-2 rounded-full bg-[#FF6B1A] animate-pulse" />
-              <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.22em] text-[#FF6B1A]">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#C8102E]/80 bg-[#0B0D12]/85 px-3.5 py-1.5 backdrop-blur-md">
+              <span className="h-2 w-2 rounded-full bg-[#C8102E] animate-pulse" />
+              <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.22em] text-white">
                 {currentStage.tag}
               </span>
             </div>
@@ -412,12 +412,12 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
               {currentStage.subtitle}
             </p>
 
-            <div className="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-[#0D1017]/80 px-3.5 py-2 text-xs font-semibold text-amber-200/90 backdrop-blur-sm">
-              {activeStage === 0 && <Droplets className="h-4 w-4 text-[#FF6B1A]" />}
-              {activeStage === 1 && <Sparkles className="h-4 w-4 text-[#FF6B1A]" />}
-              {activeStage === 2 && <Layers className="h-4 w-4 text-[#FF6B1A]" />}
-              {activeStage === 3 && <Gauge className="h-4 w-4 text-[#FF6B1A]" />}
-              {activeStage === 4 && <ShieldCheck className="h-4 w-4 text-[#FF6B1A]" />}
+            <div className="inline-flex items-center gap-2 rounded-lg border border-[#C8102E]/60 bg-[#0D1017]/85 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-sm">
+              {activeStage === 0 && <Droplets className="h-4 w-4 text-[#C8102E]" />}
+              {activeStage === 1 && <Sparkles className="h-4 w-4 text-[#C8102E]" />}
+              {activeStage === 2 && <Layers className="h-4 w-4 text-[#C8102E]" />}
+              {activeStage === 3 && <Gauge className="h-4 w-4 text-[#C8102E]" />}
+              {activeStage === 4 && <ShieldCheck className="h-4 w-4 text-[#C8102E]" />}
               <span>{currentStage.metric}</span>
             </div>
 
@@ -458,14 +458,14 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
             <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#FF6B1A] px-6 py-3.5 text-sm sm:text-base font-extrabold uppercase tracking-wider text-black shadow-lg shadow-[#FF6B1A]/25 hover:bg-[#FF7F38] transition-all"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#C8102E] px-6 py-3.5 text-sm sm:text-base font-extrabold uppercase tracking-wider text-white shadow-lg shadow-[#C8102E]/25 hover:bg-[#8B0000] transition-all"
               >
                 SHOP NOW
                 <ArrowRight className="h-5 w-5" />
               </Link>
               <Link
                 href="/categories"
-                className="inline-flex items-center gap-2 rounded-xl border border-zinc-600/80 bg-[#13151B]/85 px-6 py-3.5 text-sm sm:text-base font-bold uppercase tracking-wider text-white backdrop-blur-sm hover:border-[#FF6B1A]/70 hover:text-[#FF6B1A] transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl border border-zinc-600/80 bg-[#13151B]/85 px-6 py-3.5 text-sm sm:text-base font-bold uppercase tracking-wider text-white backdrop-blur-sm hover:border-[#C8102E] hover:bg-[#C8102E] hover:text-white transition-colors"
               >
                 EXPLORE PRODUCTS
               </Link>
@@ -484,8 +484,8 @@ export function ScrollOilHeroExperience({ featuredProducts = [] }: ScrollOilHero
                     onClick={() => jumpToStage(st.progressTarget)}
                     className={`rounded-lg px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
                       isActive
-                        ? "bg-[#FF6B1A] text-black shadow-md shadow-[#FF6B1A]/25"
-                        : "border border-zinc-800 bg-[#0D1017]/80 text-zinc-400 hover:border-[#FF6B1A]/50 hover:text-zinc-200"
+                        ? "bg-[#C8102E] text-white shadow-md shadow-[#C8102E]/25"
+                        : "border border-zinc-800 bg-[#0D1017]/80 text-zinc-400 hover:border-[#C8102E]/70 hover:text-white"
                     }`}
                   >
                     {st.shortLabel}

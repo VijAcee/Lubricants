@@ -21,29 +21,32 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://kaushallubricants.in"),
   title: {
     default:
-      "Kaushal Lubricants (Kaushal Associates) | Automotive & Industrial Lubricants — Makarpura GIDC, Vadodara",
-    template: "%s | Kaushal Lubricants Vadodara",
+      "Kaushal Associates (Kaushal Lubricants) | Authorised Multi-Brand Lubricant Distributor — Makarpura GIDC, Vadodara",
+    template: "%s | Kaushal Associates Vadodara",
   },
   description:
-    "Established in the mid-1990s in Makarpura GIDC, Vadodara. Kaushal Lubricants (Kaushal Associates) is a wholesale and retail supplier of Castrol, Shell, Mobil, Servo, HP, MAK, Gulf, Veedol, and SKF automotive & industrial lubricants.",
+    "Authorised Dealer of industrial and automotive lubricants in G.I.D.C. Makarpura, Vadodara, Gujarat. Supplying genuine SERVO, Castrol, HP Lubricants, Shell, MAK Lubricants, Veedol, Mobil, Gulf, and SKF.",
   keywords: SEO_KEYWORDS,
 };
 
 const LOCAL_BUSINESS_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "WholesaleStore",
-  name: BUSINESS_INFO.name,
-  alternateName: BUSINESS_INFO.alternateName,
+  name: BUSINESS_INFO.alternateName,
+  alternateName: BUSINESS_INFO.name,
+  telephone: ["+91-93740-08322", "+91-98253-72103"],
+  email: BUSINESS_INFO.email,
   description:
-    "Wholesale and retail supplier of genuine automotive and industrial lubricants in Makarpura GIDC, Vadodara, Gujarat, India since the mid-1990s.",
+    "Authorised multi-brand dealer of genuine automotive and industrial lubricants in G.I.D.C. Makarpura, Vadodara, Gujarat since the mid-1990s.",
   address: {
     "@type": "PostalAddress",
-    streetAddress:
-      "36/1 & 36/29, Abhishek Complex, GIDC Vadsar Road, Near Bank of Baroda, Makarpura GIDC",
+    streetAddress: "36/29, Abhishek Complex, B/s. BOB, G.I.D.C. Vadsar Main Road, Makarpura",
     addressLocality: "Vadodara",
     addressRegion: "Gujarat",
+    postalCode: "390010",
     addressCountry: "IN",
   },
 };
@@ -56,15 +59,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased dark`}
+      className={`${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#09090B] text-zinc-100">
+      <body className="min-h-full flex flex-col bg-white text-[#1A1A1A]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(LOCAL_BUSINESS_JSON_LD) }}
         />
         <StoreProvider>
-          <Suspense fallback={<div className="h-24 border-b border-zinc-800 bg-[#09090B]" />}>
+          <Suspense fallback={<div className="h-24 border-b border-[#E5E7EB] bg-white" />}>
             <Navbar />
           </Suspense>
           <main className="flex-1">{children}</main>

@@ -1,26 +1,104 @@
 export const BUSINESS_INFO = {
-  name: "Kaushal Lubricants",
-  alternateName: "Kaushal Associates",
-  businessType: "Wholesale and Retail Supplier of Automotive and Industrial Lubricants",
+  name: "Kaushal Associates",
+  alternateName: "Kaushal Lubricants",
+  contactPerson: "Kaushal H Patel",
+  phones: ["+91 93740 08322", "+91 98253 72103"],
+  primaryPhoneDisplay: "+91 93740 08322 / +91 98253 72103",
+  email: "kaushallube@yahoo.co.in",
+  businessType: "Authorised Multi-Brand Distributor of Automotive and Industrial Lubricants",
   established: "Mid-1990s",
   address:
-    "36/1 & 36/29, Abhishek Complex, GIDC Vadsar Road, Near Bank of Baroda, Makarpura GIDC, Vadodara, Gujarat, India",
-  shortLocation: "Makarpura GIDC, Vadodara, Gujarat, India",
+    "36/29, Abhishek Complex, B/s. BOB, G.I.D.C. Vadsar Main Road, Makarpura, Vadodara - 390 010.",
+  shortLocation: "G.I.D.C. Makarpura, Vadodara - 390 010",
   openingHoursDisplay:
-    "Monday–Saturday: ~8:30 AM – 7:00 PM / 7:30 PM | Sunday: ~8:30 AM / 9:00 AM – 12:30 PM",
+    "Monday–Saturday: 9:00 AM – 7:00 PM | Sunday: 9:00 AM – 12:30 PM",
   openingHoursNote:
-    "Approximate timings based on published business listings — please confirm exact hours with the business owner.",
+    "Same-day industrial & fleet dispatch available across Makarpura GIDC and Vadodara.",
   mapsEmbedUrl:
-    "https://www.google.com/maps?q=36/1+36/29+Abhishek+Complex+GIDC+Vadsar+Road+Near+Bank+of+Baroda+Makarpura+GIDC+Vadodara+Gujarat+India&output=embed",
+    "https://www.google.com/maps?q=36/29+Abhishek+Complex+GIDC+Vadsar+Main+Road+Makarpura+Vadodara+390010+Gujarat+India&output=embed",
   mapsDirectionsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Abhishek+Complex+GIDC+Vadsar+Road+Near+Bank+of+Baroda+Makarpura+GIDC+Vadodara+Gujarat+India",
+    "https://www.google.com/maps/search/?api=1&query=Abhishek+Complex+GIDC+Vadsar+Main+Road+Makarpura+Vadodara+390010+Gujarat+India",
   aboutParagraphs: [
-    "Kaushal Lubricants, also operating as Kaushal Associates, is an established wholesale and retail supplier of automotive and industrial lubricants in Makarpura GIDC, Vadodara. With roots dating back to the mid-1990s, we have built our business around supplying genuine lubrication products from leading brands.",
-    "We serve a wide range of customers, including individual vehicle owners, automobile workshops, transport operators, agricultural users, and industrial businesses.",
-    "Our product portfolio includes engine oils, gear oils, hydraulic oils, automotive greases, industrial lubricants, coolants, and specialty fluids from trusted brands such as Castrol, Shell, Mobil, Servo, HP, MAK, Gulf, Veedol, and SKF.",
-    "Our focus is on quality products, dependable service, and helping customers find suitable lubrication solutions for their vehicles and machinery.",
+    "Kaushal Associates (operating as Kaushal Lubricants) is a trusted Authorised Dealer and wholesale/retail distributor of automotive and industrial lubricants in G.I.D.C. Makarpura, Vadodara, Gujarat since the mid-1990s.",
+    "Led by Kaushal H Patel, we serve industrial manufacturing plants, CNC workshops, transport fleet operators, agricultural equipment owners, and automotive service centers across Vadodara and Gujarat.",
+    "Our genuine product portfolio spans SERVO (IndianOil), Castrol, HP Lubricants, Shell, MAK Lubricants, and Veedol alongside specialty Mobil, Gulf, and SKF greases, coolants, and industrial fluids.",
+    "Every batch is sourced through official distribution channels with technical grade matching to maximize machinery uptime and engine longevity.",
   ],
 };
+
+export interface AuthorisedBrandHighlight {
+  name: string;
+  slug: string;
+  shortCode: string;
+  tagline: string;
+  badgeColor: string;
+  secondaryColor: string;
+  categories: string;
+  popularGrades: string[];
+}
+
+export const AUTHORISED_SHOWCASE_BRANDS: AuthorisedBrandHighlight[] = [
+  {
+    name: "SERVO",
+    slug: "servo-indianoil",
+    shortCode: "SERVO",
+    tagline: "IndianOil Flagship Lubricants",
+    badgeColor: "#C8102E",
+    secondaryColor: "#1D4ED8",
+    categories: "Automotive Diesel, Hydraulic ISO 68 & Industrial Gear Oils",
+    popularGrades: ["Servo Pride XL 15W-40", "Servo System 68", "Servo Gear HP 90"],
+  },
+  {
+    name: "Castrol",
+    slug: "castrol",
+    shortCode: "CASTROL",
+    tagline: "High-Performance Automotive & Plant Fluids",
+    badgeColor: "#15803D",
+    secondaryColor: "#C8102E",
+    categories: "CRB Commercial Oils, GTX Synthetic, Spheerol Greases",
+    popularGrades: ["Castrol CRB Turbomax", "Castrol GTX 5W-30", "Spheerol AP3"],
+  },
+  {
+    name: "HP Lubricants",
+    slug: "hp-lubricants",
+    shortCode: "HP",
+    tagline: "Hindustan Petroleum Genuine Supply",
+    badgeColor: "#1D4ED8",
+    secondaryColor: "#C8102E",
+    categories: "Enklo Hydraulic Oils, Milcy Turbo Diesel & Lithon Greases",
+    popularGrades: ["HP Enklo 68", "HP Milcy Turbo 15W-40", "HP Parthan EP 320"],
+  },
+  {
+    name: "Shell",
+    slug: "shell",
+    shortCode: "SHELL",
+    tagline: "Global Synthetic & Industrial Protection",
+    badgeColor: "#C8102E",
+    secondaryColor: "#D97706",
+    categories: "Shell Helix, Advance 4T, Tellus Hydraulics & Gadus Greases",
+    popularGrades: ["Shell Helix Ultra 5W-40", "Shell Advance AX7", "Shell Tellus S2 MX"],
+  },
+  {
+    name: "MAK Lubricants",
+    slug: "mak",
+    shortCode: "MAK",
+    tagline: "Bharat Petroleum Precision Fluids",
+    badgeColor: "#B45309",
+    secondaryColor: "#1D4ED8",
+    categories: "4T Bike Oils, Hydrol AW 68, Metal Working & Cutting Oils",
+    popularGrades: ["MAK 4T NXT", "MAK Hydrol HLP 68", "MAK Sherol B Cutting"],
+  },
+  {
+    name: "Veedol",
+    slug: "veedol",
+    shortCode: "VEEDOL",
+    tagline: "Trusted Engine, Axle & Workshop Fluids",
+    badgeColor: "#C8102E",
+    secondaryColor: "#1A1A1A",
+    categories: "Turbostar Diesel, Take-Off 4T, Coolant & Lithium Greases",
+    popularGrades: ["Veedol Synthglide", "Veedol Swiftpower", "Veedol AP3 Grease"],
+  },
+];
 
 export interface BrandPortfolioItem {
   name: string;

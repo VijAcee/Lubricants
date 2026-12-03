@@ -3,51 +3,51 @@ import React from "react";
 interface KaushalLogoProps {
   className?: string;
   compact?: boolean;
+  darkSurface?: boolean;
+  size?: "md" | "lg";
 }
 
-export function KaushalLogo({ className = "", compact = false }: KaushalLogoProps) {
+export function KaushalLogo({
+  className = "",
+  compact = false,
+  darkSurface = false,
+  size = "md",
+}: KaushalLogoProps) {
+  const iconBoxSize =
+    size === "lg" ? "h-16 w-16 sm:h-20 sm:w-20" : "h-14 w-14 sm:h-16 sm:w-16";
+
   return (
-    <div className={`inline-flex items-center gap-3 select-none ${className}`}>
-      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#FF6B1A] to-[#CC4A00] shadow-lg shadow-[#FF6B1A]/20 ring-1 ring-white/15">
-        <svg
-          viewBox="0 0 40 40"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-7 w-7"
-          aria-hidden="true"
-        >
-          {/* Hexagonal gear ring */}
-          <path
-            d="M20 4L33.856 12V28L20 36L6.144 28V12L20 4Z"
-            stroke="#09090B"
-            strokeWidth="2.5"
-            fill="#121318"
-          />
-          {/* Precision oil drop inside gear */}
-          <path
-            d="M20 10.5C20 10.5 26 17.5 26 22C26 25.3137 23.3137 28 20 28C16.6863 28 14 25.3137 14 22C14 17.5 20 10.5 20 10.5Z"
-            fill="#FF6B1A"
-          />
-          <path
-            d="M18.2 21.5C18.2 23 19 24.3 20.2 24.8"
-            stroke="#FFF7ED"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        </svg>
+    <div className={`inline-flex items-center gap-3.5 select-none ${className}`}>
+      <div
+        className={`relative flex ${iconBoxSize} shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#C8102E]/20 bg-white shadow-sm`}
+      >
+        <img
+          src="/images/kaushal-logo.png"
+          alt="Kaushal Associates logo"
+          className="h-full w-full object-contain"
+        />
       </div>
 
       {!compact && (
         <div className="flex flex-col leading-none">
-          <span className="text-base sm:text-lg font-extrabold tracking-wider text-white">
-            KAUSHAL <span className="text-[#FF6B1A]">LUBRICANTS</span>
+          <span
+            className={`${
+              size === "lg" ? "text-lg sm:text-xl" : "text-lg sm:text-xl"
+            } font-extrabold tracking-tight ${
+              darkSurface ? "text-white" : "text-[#1A1A1A]"
+            }`}
+          >
+            KAUSHAL <span className="text-[#C8102E]">ASSOCIATES</span>
           </span>
-          <span className="mt-0.5 text-[10px] font-semibold tracking-[0.22em] text-zinc-400 uppercase">
-            Powering Industry
+          <span
+            className={`mt-1 text-[11px] font-bold tracking-[0.18em] uppercase ${
+              darkSurface ? "text-zinc-300" : "text-[#4B5563]"
+            }`}
+          >
+            Authorised Lubricant Dealer
           </span>
         </div>
       )}
     </div>
   );
 }
-

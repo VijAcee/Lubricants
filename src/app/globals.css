@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
-  --foreground: #f4f4f5;
-  --surface: #13151b;
-  --surface-elevated: #1c1f27;
-  --border-subtle: #272a34;
-  --brand-orange: #ff6b1a;
-  --brand-orange-hover: #ff7f38;
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --surface: #f8f9fa;
+  --surface-elevated: #ffffff;
+  --border-subtle: #e5e7eb;
+  --brand-red: #c8102e;
+  --brand-maroon: #8b0000;
+  --brand-gold: #d97706;
+  --text-muted: #4b5563;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-brand: #ff6b1a;
+  --color-brand: #c8102e;
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -32,8 +34,8 @@ body {
 
 .industrial-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(200, 16, 46, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 16, 46, 0.05) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
@@ -42,12 +44,31 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: #f8f9fa;
 }
 ::-webkit-scrollbar-thumb {
-  background: #272a34;
+  background: #d1d5db;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff6b1a;
+  background: #c8102e;
+}
+
+@keyframes marquee-ltr {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-ltr {
+  animation: marquee-ltr 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-ltr {
+    animation: none;
+  }
 }

@@ -9,23 +9,23 @@ export function ProductImagePlaceholder({
   compact?: boolean;
 }) {
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#141720] to-[#0B0C10] px-4 text-center select-none">
+    <div className="flex h-full w-full flex-col items-center justify-center bg-[#F8F9FA] px-4 text-center select-none">
       <div
-        className={`flex items-center justify-center rounded-xl border border-zinc-700/80 bg-[#09090B] text-zinc-500 ${
+        className={`flex items-center justify-center rounded-xl border border-[#E5E7EB] bg-white text-[#4B5563] ${
           compact ? "h-9 w-9 mb-1.5" : "h-12 w-12 mb-3"
         }`}
       >
-        <ImageOff className={compact ? "h-4 w-4 text-[#FF6B1A]/70" : "h-6 w-6 text-[#FF6B1A]/70"} />
+        <ImageOff className={compact ? "h-4 w-4 text-[#C8102E]/70" : "h-6 w-6 text-[#C8102E]/70"} />
       </div>
       <p
-        className={`font-bold text-zinc-300 ${
+        className={`font-bold text-[#1A1A1A] ${
           compact ? "text-[10px] leading-tight" : "text-xs sm:text-sm"
         }`}
       >
         Product image coming soon
       </p>
       {!compact && label && (
-        <p className="mt-1 max-w-[220px] truncate text-[11px] text-zinc-500">{label}</p>
+        <p className="mt-1 max-w-[220px] truncate text-[11px] text-[#4B5563]">{label}</p>
       )}
     </div>
   );
